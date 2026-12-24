@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R&D กับผลิตภาพของญี่ปุ่น · ECON408 DSS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1B2D;--amber:#E9A23B;--teal:#0E6B62;--bg:#F4F1EA;--card:#fff;--ink:#1c2433;--mut:#5b667a;--line:#d9d3c4;--bad:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#F4F1EA;padding:22px 16px 16px}.w{max-width:960px;margin:auto}.kick{color:var(--amber);font-weight:600;font-size:14px;margin:0}
+h1{margin:2px 0 4px;font-size:clamp(26px,5vw,36px);line-height:1.2}header p{margin:0;color:#c9d3e3;font-size:15px}
+.steps{display:flex;gap:6px;margin-top:14px}.step{flex:1;text-align:center;font-size:13px;padding:6px 4px;border-radius:8px;background:#22324d;color:#9fb0c8}.step.on{background:var(--amber);color:#1c1c1c;font-weight:700}
+main{padding:0 14px 36px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+h2{font-size:21px;margin:0 0 8px}h3{font-size:17px;margin:14px 0 6px}label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}label small{font-weight:400;color:var(--mut)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:16px inherit;font-family:inherit;background:#fff}input[type=checkbox]{width:auto}input[type=range]{padding:0}textarea{min-height:80px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row2.stack{grid-template-columns:1fr}}
+button{font-family:inherit;font-size:17px;font-weight:600;border-radius:12px;padding:12px 18px;border:1px solid var(--navy);cursor:pointer}.pri{background:var(--navy);color:#fff}.sec{background:#fff;color:var(--navy)}button:disabled{opacity:.5}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.err{color:var(--bad);font-size:14px;margin-top:8px;white-space:pre-line}.mut{color:var(--mut);font-size:14px}
+.warn{background:#fff4dc;border:1px solid var(--amber);border-radius:10px;padding:10px 14px;font-size:15px;margin:14px 0}
+.note{background:#eef6f5;border-left:4px solid var(--teal);padding:10px 14px;border-radius:6px;margin:12px 0}
+.meter{position:relative;height:26px;background:#e8e2d2;border-radius:13px;margin:8px 0 2px}.fill{height:100%;border-radius:13px;background:var(--teal);width:0;transition:width .6s}.mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--bad)}
+.big{font-size:44px;font-weight:700;color:var(--teal);line-height:1.1}.lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#faf8f2}.tw{overflow-x:auto}.y{color:var(--teal);font-weight:700}.n{color:var(--bad);font-weight:700}
+canvas{width:100%;height:230px;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+.bar{height:8px;background:#e2dccb;border-radius:6px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--amber);width:0}
+.scores{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}.scores button{padding:12px 0;background:#fff;color:var(--navy)}.scores button.on{background:var(--navy);color:#fff}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.kpi{border:1px solid var(--line);border-radius:12px;padding:12px;background:#faf8f2}.kpi b{display:block;font-size:30px;color:var(--teal);line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}.ok{color:var(--teal);font-weight:600}
+footer{background:var(--navy);color:#c9d3e3;padding:20px 16px;font-size:13px}
+
+.sl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.sl b{min-width:64px;text-align:right}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.two{grid-template-columns:1fr}}.kp4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}@media(min-width:760px){.kp4{grid-template-columns:repeat(4,1fr)}}.ans{background:var(--navy);color:#F4F1EA;border-radius:14px;padding:18px;margin:14px 0}.ans b{color:var(--amber)}.ans h2{color:var(--amber)}
+</style>
+</head>
+<body>
+<header><div class="w"><p class="kick">ECON 408 · Assignment 4.2 · Decision Support System</p><h1>R&amp;D เพิ่มผลิตภาพของญี่ปุ่นได้จริงไหม?</h1>
+<p>ลองปรับตัวเลขแล้วดูว่า R&amp;D ช่วยเพิ่มผลิตภาพได้เท่าไร</p>
+<div class="steps"><div class="step on">1 ลงทะเบียน</div><div class="step">2 ทดลองใช้</div><div class="step">3 ให้คะแนน</div></div></div></header>
+<main class="w">
+<section id="s1">
+<div class="card"><h2>เริ่มต้น: กรอกข้อมูลผู้ทดลอง</h2>
+<p>แบบทดลองสั้นๆ ใช้เวลาประมาณ 3 นาที ทำ 3 ขั้นตอน: <b>(1)</b> กรอกชื่อ <b>(2)</b> อ่านคำตอบและลองปรับตัวเลขดูว่า R&amp;D ช่วยผลิตภาพได้เท่าไร <b>(3)</b> ให้คะแนนเต็ม 10</p>
+<div class="row2 stack"><div><label>ชื่อ<input id="ef" autocomplete="given-name" maxlength="60"></label></div><div><label>นามสกุล<input id="el" autocomplete="family-name" maxlength="60"></label></div></div>
+<label>รหัสนักศึกษา <small>(ตัวเลข 8–10 หลัก)</small><input id="es" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<label style="font-weight:400"><input id="econ" type="checkbox"> ยินยอมให้ผู้พัฒนาเก็บชื่อ นามสกุล และรหัสนักศึกษาของฉัน เพื่อพัฒนางานวิจัยของผู้พัฒนา เท่านั้น</label>
+<div class="btns"><button class="pri" id="go1">เริ่มทดลองใช้</button></div><div class="err" id="e1"></div></div>
+</section>
+<section id="s2" hidden>
+<div class="card"><p class="mut" id="hi"></p><h2>คำถามวิจัย</h2><p style="font-size:19px;margin:0"><b>การลงทุนด้าน R&amp;D สามารถเพิ่มผลิตภาพทางเศรษฐกิจของญี่ปุ่นได้จริงหรือไม่?</b></p></div>
+<div class="ans"><h2>คำตอบสั้น</h2><p style="font-size:19px;margin:0"><b>เพิ่มได้ แต่เพิ่มได้น้อยและมีเงื่อนไข</b> — ญี่ปุ่นลงทุน R&amp;D สูงขึ้น แต่ผลิตภาพโตช้าลง เพราะเงินวิจัยจะให้ผลก็ต่อเมื่อถูกแปลงเป็นเทคโนโลยีที่นำไปใช้จริง ไม่ใช่แค่จำนวนเงินที่ลงไป</p></div>
+
+<div class="card"><h2>1) ข้อเท็จจริง: R&amp;D เพิ่ม แต่ผลิตภาพชะลอ</h2><canvas id="c1"></canvas>
+<div class="tw"><table><tr><th>ตัวชี้วัด (ภาคการผลิตของญี่ปุ่น)</th><th>2000–2010</th><th>2010–2018</th></tr><tr><td>อัตราเติบโต TFP เฉลี่ย (% ต่อปี)</td><td>1.80</td><td>0.85</td></tr><tr><td>ความเข้มข้น R&amp;D (% ของมูลค่าเพิ่ม)</td><td>10.64</td><td>12.12</td></tr></table></div>
+<p class="mut">ที่มา: Miyagawa (2023) · ภาพรวมทั้งประเทศ R&amp;D ราว 3.3% ของ GDP ปี 2021 (OECD, 2024) · เป็นการเทียบสองช่วงเวลา ยังไม่ใช่การพิสูจน์เหตุและผล</p></div>
+
+<div class="card"><h2>2) ลองทดลอง: R&amp;D เพิ่ม แล้วผลิตภาพขึ้นเท่าไร?</h2>
+<div class="note">เครื่องมือนี้เป็น<b>การคำนวณเชิงแนวคิด</b>เพื่อประกอบการเรียนรู้ ไม่ใช่ผลประมาณค่าจากข้อมูลจริงของญี่ปุ่น สูตร: TFP เพิ่ม = ความยืดหยุ่น × ln(1 + R&amp;D เพิ่ม) × ตัวคูณเงื่อนไข</div>
+<label>R&amp;D เพิ่มขึ้น: <b id="gv"></b> %<small> (13.9% = 10.64→12.12 ของญี่ปุ่น)</small><input id="g" type="range" min="0" max="200" step="0.1"></label>
+<label>ความยืดหยุ่นของ TFP ต่อ R&amp;D: <b id="ev"></b><small> (0.0885 = ขนาดอ้างอิงจาก Zhou &amp; Dahal 2024 กรณีจีน ไม่ใช่ค่าของญี่ปุ่น)</small><input id="eps" type="range" min="0.02" max="0.3" step="0.0005"></label>
+<label>ระยะเวลา: <b id="yv"></b> ปี</label><input id="yrs" type="range" min="5" max="30" step="1">
+<h3>เงื่อนไขที่ทำให้ R&amp;D ให้ผลจริง (Nakamura et al., 2019)</h3>
+<p class="mut" style="margin:0">ให้คะแนนความพร้อมของแต่ละข้อ (50% = ระดับทั่วไปที่ค่าความยืดหยุ่นอ้างอิงสะท้อนอยู่แล้ว)</p>
+<label>นวัตกรรมยกระดับเทคโนโลยีจริง ไม่ใช่แค่ปรับปรุงเล็กน้อย: <b id="c1v"></b>%<input id="k1" type="range" min="0" max="100" step="5"></label>
+<label>ผลิตภัณฑ์ตอบโจทย์ตลาด: <b id="c2v"></b>%<input id="k2" type="range" min="0" max="100" step="5"></label>
+<label>ร่วมมือกับมหาวิทยาลัยและเครือข่ายภายนอก: <b id="c3v"></b>%<input id="k3" type="range" min="0" max="100" step="5"></label>
+<label>พัฒนาทักษะแรงงานควบคู่: <b id="c4v"></b>%<input id="k4" type="range" min="0" max="100" step="5"></label>
+<div class="btns"><button class="pri" id="calc">คำนวณผล</button><button class="sec" id="jp">ใช้ตัวเลขของญี่ปุ่น</button><button class="sec" id="reset">Reset to Default</button></div></div>
+
+<div class="card" id="out"><h2>ผลการคำนวณ</h2>
+<div class="kp4"><div class="kpi"><b id="o1"></b><span>TFP เพิ่มขึ้นรวม</span></div><div class="kpi"><b id="o2"></b><span>เพิ่มเฉลี่ยต่อปี (จุด %)</span></div><div class="kpi"><b id="o3"></b><span>ชดเชยการชะลอตัวของ TFP ได้</span></div><div class="kpi"><b id="o4"></b><span>R&amp;D ที่ต้องเพิ่ม เพื่อชดเชยเต็มที่</span></div></div>
+<div class="note" id="msg"></div>
+<h3>เทียบสถานการณ์ (TFP เพิ่มรวม %)</h3><canvas id="c2"></canvas>
+<div class="tw"><table id="tb"></table></div>
+<p class="mut">การชะลอตัวที่ใช้เทียบ = 1.80 − 0.85 = 0.95 จุดต่อปี (Miyagawa, 2023) · “R&amp;D ที่ต้องเพิ่ม” คำนวณจาก TFP ที่ต้องได้เพิ่ม = 0.95 × จำนวนปี โดยคงความยืดหยุ่นและเงื่อนไขตามที่ตั้งไว้</p></div>
+
+<div class="card"><h2>3) ข้อสรุปและข้อเสนอแนะ</h2><ul>
+<li><b>ตอบคำถามวิจัย:</b> R&amp;D เพิ่มผลิตภาพได้ในหลักการ (Romer, 1990) แต่ผลต่อ TFP เล็ก และไม่ได้เพิ่มตามสัดส่วนของเงินลงทุน (Ugur et al., 2016; Miyagawa, 2023)</li>
+<li><b>อย่ามองแค่เพิ่มงบ:</b> ต้องทำให้ความรู้ถูกนำไปใช้ — ส่งเสริมความร่วมมือธุรกิจ–มหาวิทยาลัย พัฒนาทักษะแรงงาน และสนับสนุนนวัตกรรมที่ยกระดับจริง (Aghion &amp; Howitt, 1992; OECD, 2024)</li>
+<li><b>กระจาย R&amp;D:</b> ไปสู่ภาคบริการและเทคโนโลยีสารสนเทศ ไม่กระจุกอยู่ในภาคการผลิต (OECD, 2024)</li></ul>
+<div class="btns"><button class="pri" id="go3">ไปให้คะแนน</button></div><div class="mut" style="margin-top:8px" id="st">ลองปรับตัวเลขหรือกดคำนวณอย่างน้อย 1 ครั้งก่อนให้คะแนน</div>
+<details><summary>สมมติฐานและข้อจำกัด</summary><ul class="mut">
+<li>ข้อเท็จจริงในตารางข้อ 1 มาจาก Miyagawa (2023) และ OECD (2024) ตามที่อ้างในบทที่ 1 ของรายงาน</li>
+<li>ความยืดหยุ่น 0.0885 เป็นค่าอ้างอิงขนาดจากงานของจีน (Zhou &amp; Dahal, 2024) ไม่ใช่ผลประมาณของญี่ปุ่น ผู้ใช้ปรับได้ และงานวิจัยอื่นให้ค่าต่างกัน (Ugur et al. พบผลเป็นบวกแต่เล็กและแปรปรวนสูง)</li>
+<li>ตัวคูณเงื่อนไข = 2 × ค่าเฉลี่ยของคะแนน 4 ข้อ (ถ่วงน้ำหนักเท่ากัน) เป็น<b>สมมติของผู้พัฒนา</b> ไม่ได้มาจากการประมาณค่า</li>
+<li>แบบจำลองเป็นเส้นตรงในรูป ln ไม่รวมต้นทุนของ R&amp;D ความล่าช้า ผลข้างเคียง (spillover) หรือปัจจัยอื่นที่ทำให้ผลิตภาพชะลอ ตัวเลขทั้งหมดจึงไม่ใช่การพยากรณ์</li>
+<li>งานวิจัยนี้ยังไม่ได้ประมาณความสัมพันธ์จากข้อมูลจริงของญี่ปุ่น (Assignment 4.1 ใช้ข้อมูลสังเคราะห์ทดสอบวิธีวิจัยเท่านั้น) ผลที่เห็นไม่ได้พิสูจน์ความเป็นเหตุเป็นผล</li></ul></details></div>
+</section>
+<section id="s3" hidden>
+<div class="card"><h2>ให้คะแนนการใช้งาน</h2><p class="mut" id="who"></p>
+<label>คะแนนความพึงพอใจ (0 = น้อยที่สุด, 10 = มากที่สุด)</label><div class="scores" id="scb"></div><div class="mut" id="scv">ยังไม่ได้เลือกคะแนน</div>
+<label>ความเห็นเพิ่มเติม <small>(ไม่บังคับ)</small><textarea id="ec" maxlength="500"></textarea></label>
+<div class="btns"><button class="pri" id="esub">ส่งคะแนน</button><button class="sec" id="back">กลับไปทดลอง</button></div><div class="err" id="eerr"></div><div id="eok"></div><div id="estat"></div></div>
+</section>
+</main>
+<footer><div class="w"><b>ผู้พัฒนา:</b> พิมลพร อินต๊ะไชยวงค์ (671610289)<br><b>ชื่อผลงาน:</b> การลงทุนด้านการวิจัยและพัฒนา (R&amp;D) สามารถเพิ่มผลิตภาพทางเศรษฐกิจของญี่ปุ่นได้จริงหรือไม่?</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const DEF={g:13.9,eps:0.0885,yrs:18,k1:50,k2:50,k3:50,k4:50},GAP=0.95;
+const GFORM={action:'',entry:{first:'',last:'',sid:'',score:'',comment:''}}; /* ใส่ค่าจาก Google Form ตามคู่มือ หัวข้อ 6 */
+const STATS_CSV=''; /* ลิงก์ CSV คะแนนเฉลี่ย ตามคู่มือ หัวข้อ 7 */
+let user=null,touched=false,sent=false,score=null;
+function go(n){['s1','s2','s3'].forEach((id,i)=>$(id).hidden=(i+1)!==n);document.querySelectorAll('.step').forEach((e,i)=>e.classList.toggle('on',i+1<=n));scrollTo(0,0);if(n===2)setTimeout(()=>{drawFacts();update()},0);if(n===3)$('who').textContent=`ผู้ประเมิน: ${user.f} ${user.l} (${user.sid})`}
+try{const u=JSON.parse(sessionStorage.getItem('mvsdUser')||'null');if(u){$('ef').value=u.f;$('el').value=u.l;$('es').value=u.sid}}catch(e){}
+$('go1').onclick=()=>{const f=$('ef').value.trim(),l=$('el').value.trim(),sid=$('es').value.trim(),e=[];
+ if(!f)e.push('กรุณากรอกชื่อ');if(!l)e.push('กรุณากรอกนามสกุล');if(!/^\d{8,10}$/.test(sid))e.push('รหัสนักศึกษาต้องเป็นตัวเลข 8–10 หลัก');if(!$('econ').checked)e.push('กรุณาติ๊กยินยอมการเก็บข้อมูล');
+ $('e1').textContent=e.join('\n');if(e.length)return;user={f,l,sid};try{sessionStorage.setItem('mvsdUser',JSON.stringify(user))}catch(x){}
+ $('hi').textContent=`สวัสดี ${f} ${l} (${sid})`;go(2)};
+
+/* ---------- model ---------- */
+const num=id=>{const v=+$(id).value;return isFinite(v)?v:0};
+function calc(g,eps,E,yrs){const m=2*E,d=eps*m*Math.log(1+g/100),perYear=d*100/yrs,offset=perYear/GAP*100,need=eps*m>0?Math.exp(GAP*yrs/100/(eps*m))-1:Infinity;return{gain:(Math.exp(d)-1)*100,perYear,offset,need:need*100}}
+const fmtNeed=x=>!isFinite(x)?'ไม่ได้':x>10000?'> 10,000%':x>=100?Math.round(x).toLocaleString('en-US')+'%':x.toFixed(0)+'%';
+function cv2(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);x.font='13px "Noto Sans Thai",sans-serif';return[x,w,h]}
+function drawFacts(){const[x,w,h]=cv2($('c1')),B=46,T0=30,gw=w/2;
+ [['TFP โตเฉลี่ย (% ต่อปี)',[1.80,0.85],2.2],['ความเข้มข้น R&D (% ของมูลค่าเพิ่ม)',[10.64,12.12],14]].forEach((g,i)=>{const x0=i*gw+gw*.18,bw=gw*.26,Y=v=>h-B-v/g[2]*(h-B-T0);
+  x.fillStyle='#222';x.fillText(g[0],i*gw+8,16);x.strokeStyle='#999';x.beginPath();x.moveTo(i*gw+10,h-B);x.lineTo((i+1)*gw-10,h-B);x.stroke();
+  g[1].forEach((v,j)=>{const bx=x0+j*(bw+12);x.fillStyle=j?'#0E6B62':'#E9A23B';x.fillRect(bx,Y(v),bw,h-B-Y(v));x.fillStyle='#222';x.fillText(v.toFixed(2),bx+bw/2-14,Y(v)-5);x.fillText(j?'2010–18':'2000–10',bx+bw/2-26,h-B+18)})});
+ x.fillStyle='#b3261e';x.fillText('R&D เพิ่มขึ้น แต่ TFP โตช้าลง',w/2-80,h-6)}
+function drawComp(items){const[x,w,h]=cv2($('c2')),L=34,B=48,T0=18,mx=Math.max(1,...items.map(i=>i.v))*1.15,bw=(w-L-8)/items.length,Y=v=>h-B-v/mx*(h-B-T0);
+ x.strokeStyle='#999';x.beginPath();x.moveTo(L,h-B);x.lineTo(w-6,h-B);x.stroke();
+ items.forEach((it,i)=>{const bx=L+i*bw+bw*.18,ww=bw*.64;x.fillStyle=it.c;x.fillRect(bx,Y(it.v),ww,h-B-Y(it.v));x.fillStyle='#222';x.fillText(it.v.toFixed(1)+'%',bx,Y(it.v)-5);
+  it.l.split('|').forEach((t,j)=>x.fillText(t,bx-4,h-B+16+j*14))})}
+function update(){
+ const g=num('g'),eps=num('eps'),yrs=num('yrs'),ks=[1,2,3,4].map(i=>num('k'+i)),E=ks.reduce((a,b)=>a+b,0)/400;
+ $('gv').textContent=g.toFixed(1);$('ev').textContent=eps.toFixed(4);$('yv').textContent=yrs;ks.forEach((v,i)=>$('c'+(i+1)+'v').textContent=v);
+ const r=calc(g,eps,E,yrs);$('o1').textContent=r.gain.toFixed(2)+'%';$('o2').textContent=r.perYear.toFixed(3);$('o3').textContent=Math.min(r.offset,999).toFixed(1)+'%';$('o4').textContent=fmtNeed(r.need);
+ $('msg').textContent=r.offset<25?`ด้วยค่าที่ตั้งไว้ การเพิ่ม R&D ช่วย TFP เฉลี่ยปีละ ${r.perYear.toFixed(3)} จุด ซึ่งชดเชยการชะลอตัว 0.95 จุดต่อปีได้เพียง ${r.offset.toFixed(1)}% จึงต้องมีปัจจัยอื่นช่วย เช่น การนำเทคโนโลยีไปใช้ ทักษะแรงงาน และความร่วมมือ ไม่ใช่เพิ่มงบอย่างเดียว`:r.offset<100?`การเพิ่ม R&D ช่วยชดเชยการชะลอตัวได้ ${r.offset.toFixed(1)}% แต่ยังไม่ครบ`:`ด้วยค่าที่ตั้งไว้ (ความยืดหยุ่นสูงหรือเงื่อนไขดีมาก) การเพิ่ม R&D ชดเชยการชะลอตัวได้เต็มที่ ซึ่งสูงกว่าที่งานวิจัยส่วนใหญ่พบ ลองตรวจว่าค่าที่ตั้งสมเหตุสมผลหรือไม่`;
+ const sc=[['ฐาน|(ญี่ปุ่น)',13.9,.5,'#E9A23B'],['R&D|×2',100,.5,'#8a9bb5'],['เงื่อนไข|80%',13.9,.8,'#4FB3A9'],['ทั้งคู่',100,.8,'#0E6B62'],['ของคุณ',g,E,'#0F1B2D']].map(s=>({l:s[0],g:s[1],E:s[2],c:s[3],r:calc(s[1],eps,s[2],yrs)}));
+ drawComp(sc.map(s=>({l:s.l,v:s.r.gain,c:s.c})));
+ $('tb').innerHTML='<tr><th>สถานการณ์</th><th>R&amp;D เพิ่ม</th><th>เงื่อนไข</th><th>TFP เพิ่ม</th><th>ชดเชยการชะลอตัว</th></tr>'+sc.map(s=>`<tr><td>${s.l.replace('|',' ')}</td><td>${s.g.toFixed(1)}%</td><td>${(s.E*100).toFixed(0)}%</td><td><b>${s.r.gain.toFixed(2)}%</b></td><td>${Math.min(s.r.offset,999).toFixed(1)}%</td></tr>`).join('')}
+['g','eps','yrs','k1','k2','k3','k4'].forEach(id=>$(id).oninput=()=>{touched=true;update()});
+function setDef(){for(const k in DEF)$(k).value=DEF[k]}
+$('calc').onclick=()=>{touched=true;update();$('out').scrollIntoView({behavior:'smooth'})};
+$('jp').onclick=()=>{$('g').value=13.9;$('yrs').value=18;touched=true;update()};
+$('reset').onclick=()=>{setDef();touched=false;$('st').style.color='';update()};
+$('go3').onclick=()=>{if(!touched){$('st').textContent='กรุณาลองปรับตัวเลขหรือกดคำนวณอย่างน้อย 1 ครั้งก่อนให้คะแนน';$('st').style.color='#b3261e';return}$('st').style.color='';go(3)};
+$('back').onclick=()=>go(2);
+$('scb').innerHTML=Array.from({length:11},(_,i)=>`<button data-v="${i}">${i}</button>`).join('');
+$('scb').onclick=e=>{const b=e.target.closest('button');if(!b)return;score=+b.dataset.v;document.querySelectorAll('#scb button').forEach(x=>x.classList.toggle('on',x===b));$('scv').textContent=`คะแนนที่เลือก: ${score}/10`};
+function csvLine(t){const o=[];let c='',q=false;for(const ch of t.split(/\r?\n/)[0]){if(ch==='"')q=!q;else if(ch===','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o}
+async function loadStats(){const el=$('estat');if(!STATS_CSV){el.innerHTML='';return}el.innerHTML='<p class="mut">กำลังโหลดคะแนนเฉลี่ย…</p>';
+ try{const r=await fetch(STATS_CSV+(STATS_CSV.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const c=csvLine(await r.text()),avg=parseFloat(c[0].replace(',','.')),n=parseInt(c[1],10);if(!isFinite(avg)||!Number.isInteger(n)||n<0||avg<0||avg>10)throw 0;
+  el.innerHTML=`<div class="kp"><div class="kpi"><b>${n?avg.toFixed(2):'–'}</b><span>คะแนนเฉลี่ยจากเพื่อนๆ (เต็ม 10)</span></div><div class="kpi"><b>${n}</b><span>จำนวนผู้ตอบ</span></div></div><p class="mut">ตัวเลขอาจช้ากว่าความจริงได้หลายนาที <button class="sec" id="estr" style="padding:4px 10px;font-size:13px">รีเฟรช</button></p>`;$('estr').onclick=loadStats}
+ catch(x){el.innerHTML='<p class="mut">ยังโหลดคะแนนเฉลี่ยไม่ได้ <button class="sec" id="estr" style="padding:4px 10px;font-size:13px">ลองอีกครั้ง</button></p>';$('estr').onclick=loadStats}}
+$('esub').onclick=async()=>{if(sent)return;const e=[],cm=$('ec').value.trim();if(!user){go(1);return}if(score===null)e.push('กรุณาเลือกคะแนน 0–10');$('eerr').textContent=e.join('\n');$('eok').innerHTML='';if(e.length)return;
+ const txt=`ชื่อ: ${user.f}\nนามสกุล: ${user.l}\nรหัสนักศึกษา: ${user.sid}\nคะแนน: ${score}/10\nความเห็น: ${cm||'-'}`;
+ if(!GFORM.action){$('eok').innerHTML='<div class="warn">เว็บนี้ยังไม่ได้เชื่อมกับแบบฟอร์มเก็บคำตอบ (โหมดทดสอบ) ข้อมูลของคุณยังไม่ถูกส่งไปที่ไหน กรุณาคัดลอกข้อความนี้ส่งให้ผู้พัฒนาโดยตรง</div><pre id="etxt" style="white-space:pre-wrap;background:#faf8f2;border:1px solid var(--line);padding:10px;border-radius:8px"></pre><button class="sec" id="ecp">คัดลอกข้อความ</button>';
+  $('etxt').textContent=txt;$('ecp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('ecp').textContent='คัดลอกแล้ว'},()=>{$('ecp').textContent='คัดลอกไม่ได้ ให้เลือกข้อความเอง'})};return}
+ const b=new URLSearchParams();b.append(GFORM.entry.first,user.f);b.append(GFORM.entry.last,user.l);b.append(GFORM.entry.sid,user.sid);b.append(GFORM.entry.score,String(score));if(GFORM.entry.comment)b.append(GFORM.entry.comment,cm);
+ $('esub').disabled=true;try{await fetch(GFORM.action,{method:'POST',mode:'no-cors',body:b});sent=true;$('eok').innerHTML='<p class="ok">ส่งคะแนนแล้ว ขอบคุณที่ช่วยทดลองใช้ครับ/ค่ะ</p>';loadStats()}
+ catch(x){$('eerr').textContent='ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';$('esub').disabled=false}};
+setDef();
+</script>
+</body>
+</html>
